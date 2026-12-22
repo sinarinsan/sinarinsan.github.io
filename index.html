@@ -381,6 +381,7 @@ footer p{margin:0;font-size:15.5px}
 .ansur{margin:12px 0 0;background:#e6f7ec;color:#11713a;font-weight:800;border-radius:14px;padding:10px 14px;text-align:center}
 .lnote{margin:6px 0 12px;font-weight:800;color:#e0457b}
 .map iframe.mapart{border:0;width:100%;height:100%;display:block}
+.tl img.e{width:76px;height:76px;flex:none;object-fit:contain;background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:18px;padding:4px}
 </style>
 </head>
 <body>
@@ -686,8 +687,9 @@ const trust=[
  ['pin','Dekat rumah anda','Di Bandar Tropicana Aman, Telok Panglima Garang. Diskaun adik-beradik disediakan.']
 ];
 const tpic={cert:'Fateh berpegang tangan dengan guru',book:'Maisa tekun melihat papan modul',clinic:'Doktor memeriksa Maisa',cam:'Fateh menunjuk kamera CCTV',heart:'Fateh dan Maisa bersama pengusaha taska',pin:'Fateh dan Maisa berjalan dari rumah ke taska'};
-document.getElementById('trust').innerHTML=trust.map(([i,t,d])=>`<div class="tcard"><img class="tpic" src="img/t_${i}.webp" alt="${tpic[i]}" width="480" height="480" loading="lazy" decoding="async"><b>${t}</b><p>${d}</p></div>`).join('');
+document.getElementById('trust').innerHTML=trust.map(([i,t,d])=>`<div class="tcard"><img class="tpic" src="img/t_${i}${i==='pin'?'2':''}.webp" alt="${tpic[i]}" width="480" height="480" loading="lazy" decoding="async"><b>${t}</b><p>${d}</p></div>`).join('');
 
+const NEW={rohani:'2',fizikal:'2',deria:'2'};
 const six=[
  ['rohani','#e8336f','Sahsiah, sosioemosi & kerohanian','Kenal diri, urus emosi, doa harian, adab dan nilai murni bila bermain bersama kawan.'],
  ['bahasa','#2a64c9','Bahasa, komunikasi & literasi awal','Berbual, bercerita, menyanyi dan mula kenal huruf melalui Bacalah Anakku & Read Easy.'],
@@ -696,7 +698,7 @@ const six=[
  ['fizikal','#f0a800','Fizikal & psikomotor','Motor kasar (berlari, melompat, imbangan) dan motor halus (krayon, susun blok, urus diri).'],
  ['kreatif','#ff7a1a','Kreativiti & estetika','Melukis, kraf, muzik dan meluahkan idea sendiri.']
 ];
-document.getElementById('six').innerHTML=six.map(([k,c,t,d],i)=>`<div class="pcard" style="--c:${c}"><img src="img/act_${k}.webp" alt="Fateh dan Maisa: ${t}" width="168" height="155" loading="lazy"><div><span class="n">Bidang ${i+1}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+document.getElementById('six').innerHTML=six.map(([k,c,t,d],i)=>`<div class="pcard" style="--c:${c}"><img src="img/act_${k}${NEW[k]||''}.webp" alt="Fateh dan Maisa: ${t}" width="168" height="155" loading="lazy"><div><span class="n">Bidang ${i+1}</span><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
 const fees=[
  ['Sepenuh hari','RM530','dari / bulan','7.00 pagi – 6.30 petang atau 8.00 pagi – 6.00 petang'],
@@ -720,7 +722,7 @@ document.querySelectorAll('.rlist li,.tq,.ecard,.tl li,.lcard,.first,.tcard,.pca
 }
 
 const tl=[['7.00','🌞','Sampai & saringan kesihatan','Suhu, kebersihan dan sapa pagi','#ffb300'],['8.00','🥣','Sarapan','Menu Pinggan Sihat','#1faa59'],['8.45','🤲','Bulatan pagi & doa','Lagu, doa dan cerita','#7b4fd6'],['9.15','🧩','Aktiviti PERMATA','Belajar sambil bermain ikut umur','#2a64c9'],['10.30','🍎','Snek & main bebas','Buah dan main di sudut aktiviti','#e8336f'],['11.30','🛁','Mandi & makan tengah hari','Latihan urus diri','#1faa59'],['12.45','😴','Tidur siang','Rehat dalam ruang tenang','#7b4fd6'],['3.00','🥛','Bangun & minum petang','Bersihkan diri dan snek','#ffb300'],['3.45','🔬','Aktiviti petang','STEM, Bacalah Anakku, seni','#2a64c9'],['5.00','🏃','Main luar & tunggu dijemput','Mak ayah jemput hingga 6.30 ptg','#e8336f']];
-document.getElementById('tl').innerHTML=tl.map(([t,e,a,b,c])=>`<li style="--c:${c}"><time>${t}</time><span class="e" aria-hidden="true">${e}</span><span><b>${a}</b><small>${b}</small></span></li>`).join('');
+document.getElementById('tl').innerHTML=tl.map(([t,e,a,b,c],i)=>`<li style="--c:${c}"><time>${t}</time><img class="e" src="img/s${i+1}.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy"><span><b>${a}</b><small>${b}</small></span></li>`).join('');
 (()=>{const f=document.getElementById('first');const rm=n=>'RM'+n.toLocaleString('en-MY');
  const calc=()=>{const a=+f.querySelector('#fa [aria-checked=true]').dataset.v,m=+f.querySelector('#fp [aria-checked=true]').dataset.v;document.getElementById('fy').textContent=rm(a);document.getElementById('fm').textContent='dari '+rm(m);document.getElementById('ft').textContent='dari '+rm(150+a+m)};
  f.querySelectorAll('.slots').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-checked',x===b));calc()}));calc()})();
