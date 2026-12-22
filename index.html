@@ -700,7 +700,7 @@ document.querySelectorAll('[data-form]').forEach(a=>{a.href=FORM+'?utm_source='+
 {
 const HARI=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'],BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 // Cuti umum: tambah tarikh (YYYY-MM-DD) di sini supaya tak keluar sebagai pilihan
-const CUTI=['2026-12-25','2027-01-01'];
+const CUTI=['2026-12-25','2027-01-01','2027-01-22','2027-02-24','2027-03-10','2027-03-11'];
 const iso=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const days=[];const d=new Date();d.setHours(12,0,0,0);
 while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()>0&&d.getDay()<6&&!CUTI.includes(iso(d)))days.push(new Date(d))}
